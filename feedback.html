@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Feedback Form</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <div class="jumbotron text-center">
+            <h1>Anvi's Page</h1>
+        </div>
+        <nav class="navbar navbar-inverse">
+            <div class="container-fluid">
+                <div class="navbar-header">
+                    <a class="navbar-brand" href="index.html">Webin</a>
+                </div>
+                <ul class="nav navbar-nav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#">Movies</a></li>
+                    <li><a href="shows.html">Shows</a></li>
+                    <li class="active"><a href="feedback.html">Feedback</a></li>
+                </ul>
+            </div>
+        </nav>
+        <form onsubmit="done(event); return false;" id="feedback-form">
+            <div class="question">
+                <h3>Please provide your email:</h3>
+                <input type="email" id="mail" placeholder="example@example.com" name="email">
+            </div>
+            <div class="question">
+                <h3>Please provide your first name:</h3>
+                <input type="text" id="name" placeholder="Eva" name="name">
+            </div>
+            <div class="question">
+                <h2>How was the movie reccomendation?</h2>
+                <ul class="list-group">
+                    <li class="list-group-item"><input type="radio" name="movie-rec"><label>Great</label><br></li>
+                    <li class="list-group-item"><input type="radio" name="movie-rec"><label>Good</label><br></li>
+                    <li class="list-group-item"><input type="radio" name="movie-rec"><label>Fair</label><br></li>
+                    <li class="list-group-item"><input type="radio" name="movie-rec"><label>Bad</label><br></li>
+                    <li class="list-group-item"><input type="radio" name="movie-rec"><label>Terrible</label><br></li>
+                </ul>
+            </div>
+            <div class="question">
+                <h2>How was the show reccomendation?</h2>
+                <ul class="list-group">
+                    <li class="list-group-item"><input type="radio" name="shows-rec"><label>Great</label><br></li>
+                    <li class="list-group-item"><input type="radio" name="shows-rec"><label>Good</label><br></li>
+                    <li class="list-group-item"><input type="radio" name="shows-rec"><label>Fair</label><br></li>
+                    <li class="list-group-item"><input type="radio" name="shows-rec"><label>Bad</label><br></li>
+                    <li class="list-group-item"><input type="radio" name="shows-rec"><label>Terrible</label><br></li>
+                </ul>
+            </div>
+            <div class="question">
+                <h2>What was your favourite movie?</h2>
+                <select class="dropdown fav-movie">
+                    <ul>
+                        <li><option>Movie</option></li>
+                        <li><option>Kung Fu Panda 1</option></li>
+                        <li><option>Harry Potter 1</option></li>
+                        <li><option>Kung Fu Panda 2</option></li>
+                        <li><option>Harry Potter 2</option></li>
+                        <li><option>Wish Dragon</option></li>
+                        <li class="divider"></li>
+                        <li><option>Other</option></li>
+                    </ul>
+                </select>
+            </div>
+            <div class="question">
+                <h2>What was your favourite show?</h2>
+                <select class="dropdown fav-show">
+                    <ul>
+                        <li><option>Show</option></li>
+                        <li><option>Peppa Pig</option></li>
+                        <li><option>Bluey</option></li>
+                        <li><option>Teen Titans Go</option></li>
+                        <li><option>Spongebob Squarepants</option></li>
+                        <li><option>Motu Patlu</option></li>
+                        <li class="divider"></li>
+                        <li><option>Other</option></li>
+                    </ul>
+                </select>
+            </div>
+            <div class="question">
+                <h2>Other feedback:</h2>
+                <input type="text" id="other-feedback">
+            </div>
+            <button class="button" type="submit">Submit</button>
+        </form>
+        <h2 id="success" style='text-align: center;'></h2>
+        <script>
+            var feedbackForm = document.getElementById("feedback-form");
+            var done = function(event) {
+                var name = document.getElementById("name").value;
+                feedbackForm.style.display = "none";
+                success.innerHTML = "Thank you<br>" + name + "<br>for you feedback";
+                event.preventDefault();
+            }
+        </script>
+    </body>
+</html>
