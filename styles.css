@@ -1,0 +1,35 @@
+img {
+    margin: 5px;
+    border: 2px solid black;
+    border-radius: 50px;
+    width: 99%;
+}
+
+.question {
+    margin: 10px;
+    padding: 10px;
+    border: 1px dashed black;
+    border-radius: 15px;
+}
+
+.button {
+    box-shadow: 2px 5px;
+    margin: 10px;
+    padding: 5px;
+    border: 1px solid black;
+    border-radius: 5px;
+}
+
+.button:active {
+    transform: translateY(2px) translateX(0.2px);
+    box-shadow: 0.5px 1px;
+}
+
+.button:hover {
+    background-color: #eeeeee;
+    text-color: #ffffff;
+}
+
+label {
+    margin-left: 5px;
+}
